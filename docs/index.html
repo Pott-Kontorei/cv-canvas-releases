@@ -20,6 +20,13 @@ h3{margin:0;font:600 16px/22px "Libre Franklin",system-ui,sans-serif;color:#1023
 p{margin:0}
 section[id]{scroll-margin-top:16px}
 #schieber:focus-visible{opacity:.01}
+.zoomable{cursor:zoom-in}
+.zoomable:focus-visible{outline:3px solid #c9a653;outline-offset:2px}
+#lupe{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh}
+#lupe::backdrop{background:rgba(10,20,17,.82)}
+#lupe .rahmen{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:3vmin;box-sizing:border-box;cursor:zoom-out}
+#lupe img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff}
+#lupe .zu{position:fixed;top:14px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);color:#fff;font:600 22px/1 "Libre Franklin",sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -73,8 +80,8 @@ section[id]{scroll-margin-top:16px}
 <span class="lab">Warum es das gibt</span>
 <h2>Zwei Leser mit gegensätzlichen Wünschen</h2>
 <div class="card" style="padding:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px">
-<div style="display:flex;flex-direction:column;gap:8px"><h3>Das Bewerbersystem (Prüfung: ATS-Check)</h3><p style="color:#46514a">Es liest <b>Text, keine Gestaltung</b>. Spalten, Tabellen, kleine Schrift oder eine große Datei können dazu führen, dass Angaben falsch oder gar nicht ankommen.</p><figure style="margin:8px 0 0;display:flex;flex-direction:column;gap:8px"><div style="display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 14px 26px rgba(8,40,31,.26))"><div style="width:100%;box-sizing:border-box;background:#15181b;border-radius:14px 14px 5px 5px;padding:8px 8px 10px;border:1px solid #2b3035"><div style="height:5px;display:flex;justify-content:center;margin-bottom:5px;line-height:0"><span style="width:5px;height:5px;border-radius:50%;background:#2e3338"></span></div><div style="border-radius:5px;overflow:hidden;background:#fff;line-height:0"><img src="img/ats-check.png" alt="ATS-Check: Urteil, Zahlen und erkannte Felder" style="display:block;width:100%;height:auto"></div></div><div style="width:104%;height:10px;position:relative;background:linear-gradient(#e4e6e9,#b7bbc1);border-radius:0 0 14px 14px;box-shadow:inset 0 1px 0 #fff"><span style="position:absolute;left:50%;top:0;transform:translateX(-50%);width:18%;height:5px;background:linear-gradient(#a7abb1,#c9ccd1);border-radius:0 0 8px 8px"></span></div></div><figcaption style="font-size:13px;color:#46514a">ATS-Check: Urteil, Zahlen und die Felder, die ein Bewerbersystem erkennt.</figcaption></figure></div>
-<div style="display:flex;flex-direction:column;gap:8px"><h3>Der Mensch (Prüfung: Gremium)</h3><p style="color:#46514a">Recruiter und Hiring Manager <b>entscheiden schnell</b>. Aufbau, Klarheit und ein erkennbarer Stil helfen, im Gedächtnis zu bleiben.</p><figure style="margin:8px 0 0;display:flex;flex-direction:column;gap:8px"><div style="display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 14px 26px rgba(8,40,31,.26))"><div style="width:100%;box-sizing:border-box;background:#15181b;border-radius:14px 14px 5px 5px;padding:8px 8px 10px;border:1px solid #2b3035"><div style="height:5px;display:flex;justify-content:center;margin-bottom:5px;line-height:0"><span style="width:5px;height:5px;border-radius:50%;background:#2e3338"></span></div><div style="border-radius:5px;overflow:hidden;background:#fff;line-height:0"><img src="img/gremium.png" alt="Gremium: Recruiter, Hiring Manager und zweite Sicht" style="display:block;width:100%;height:auto"></div></div><div style="width:104%;height:10px;position:relative;background:linear-gradient(#e4e6e9,#b7bbc1);border-radius:0 0 14px 14px;box-shadow:inset 0 1px 0 #fff"><span style="position:absolute;left:50%;top:0;transform:translateX(-50%);width:18%;height:5px;background:linear-gradient(#a7abb1,#c9ccd1);border-radius:0 0 8px 8px"></span></div></div><figcaption style="font-size:13px;color:#46514a">Gremium: drei Sichten mit Stufe, Stärken und Lücken (hier Stufe 4 von 4 bei Recruiter und Hiring Manager). Aufnahme mit Beispielantworten, nicht aus einer echten KI-Bewertung.</figcaption></figure></div>
+<div style="display:flex;flex-direction:column;gap:8px"><h3>Das Bewerbersystem (Prüfung: ATS-Check)</h3><p style="color:#46514a">Es liest <b>Text, keine Gestaltung</b>. Spalten, Tabellen, kleine Schrift oder eine große Datei können dazu führen, dass Angaben falsch oder gar nicht ankommen.</p><figure style="margin:8px 0 0;display:flex;flex-direction:column;gap:8px"><div style="display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 14px 26px rgba(8,40,31,.26))"><div style="width:100%;box-sizing:border-box;background:#15181b;border-radius:14px 14px 5px 5px;padding:8px 8px 10px;border:1px solid #2b3035"><div style="height:5px;display:flex;justify-content:center;margin-bottom:5px;line-height:0"><span style="width:5px;height:5px;border-radius:50%;background:#2e3338"></span></div><div style="border-radius:5px;overflow:hidden;background:#fff;line-height:0"><img class="zoomable" src="img/ats-check.png" alt="ATS-Check: Urteil, Zahlen und erkannte Felder" style="display:block;width:100%;height:auto"></div></div><div style="width:104%;height:10px;position:relative;background:linear-gradient(#e4e6e9,#b7bbc1);border-radius:0 0 14px 14px;box-shadow:inset 0 1px 0 #fff"><span style="position:absolute;left:50%;top:0;transform:translateX(-50%);width:18%;height:5px;background:linear-gradient(#a7abb1,#c9ccd1);border-radius:0 0 8px 8px"></span></div></div><figcaption style="font-size:13px;color:#46514a">ATS-Check: Urteil, Zahlen und die Felder, die ein Bewerbersystem erkennt.</figcaption></figure></div>
+<div style="display:flex;flex-direction:column;gap:8px"><h3>Der Mensch (Prüfung: Gremium)</h3><p style="color:#46514a">Recruiter und Hiring Manager <b>entscheiden schnell</b>. Aufbau, Klarheit und ein erkennbarer Stil helfen, im Gedächtnis zu bleiben.</p><figure style="margin:8px 0 0;display:flex;flex-direction:column;gap:8px"><div style="display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 14px 26px rgba(8,40,31,.26))"><div style="width:100%;box-sizing:border-box;background:#15181b;border-radius:14px 14px 5px 5px;padding:8px 8px 10px;border:1px solid #2b3035"><div style="height:5px;display:flex;justify-content:center;margin-bottom:5px;line-height:0"><span style="width:5px;height:5px;border-radius:50%;background:#2e3338"></span></div><div style="border-radius:5px;overflow:hidden;background:#fff;line-height:0"><img class="zoomable" src="img/gremium.png" alt="Gremium: Recruiter, Hiring Manager und zweite Sicht" style="display:block;width:100%;height:auto"></div></div><div style="width:104%;height:10px;position:relative;background:linear-gradient(#e4e6e9,#b7bbc1);border-radius:0 0 14px 14px;box-shadow:inset 0 1px 0 #fff"><span style="position:absolute;left:50%;top:0;transform:translateX(-50%);width:18%;height:5px;background:linear-gradient(#a7abb1,#c9ccd1);border-radius:0 0 8px 8px"></span></div></div><figcaption style="font-size:13px;color:#46514a">Gremium: drei Sichten mit Stufe, Stärken und Lücken (hier Stufe 4 von 4 bei Recruiter und Hiring Manager). Aufnahme mit Beispielantworten, nicht aus einer echten KI-Bewertung.</figcaption></figure></div>
 </div>
 <p style="max-width:760px;color:#46514a">Die Vorgabe für CV Canvas: Der Lebenslauf muss ATS-tauglich bleiben und zugleich Recruiter und Hiring Manager ansprechen. Deshalb gibt es <b>zwei Fassungen</b>, Gestaltet und Layout ATS-fokussiert, und eine Prüfung vor jedem Export.</p>
 </section>
@@ -148,6 +155,21 @@ section[id]{scroll-margin-top:16px}
 </div>
 </div>
 
+<dialog id="lupe" aria-label="Vergrößerte Ansicht"><div class="rahmen"><img alt=""></div><button class="zu" type="button" aria-label="Schließen">×</button></dialog>
+<script>
+(function () {
+  var d = document.getElementById("lupe"); if (!d || !d.showModal) return;
+  var big = d.querySelector("img");
+  function open(src, alt) { big.src = src; big.alt = alt; d.showModal(); }
+  document.querySelectorAll("img.zoomable").forEach(function (im) {
+    im.tabIndex = 0; im.setAttribute("role", "button");
+    im.setAttribute("aria-label", im.alt + " (zum Vergrößern anklicken)");
+    im.addEventListener("click", function () { open(im.src, im.alt); });
+    im.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(im.src, im.alt); } });
+  });
+  d.addEventListener("click", function () { d.close(); });
+})();
+</script>
 <script>
 (function () {
   var r = document.getElementById("schieber"), v = document.getElementById("vergleich");
